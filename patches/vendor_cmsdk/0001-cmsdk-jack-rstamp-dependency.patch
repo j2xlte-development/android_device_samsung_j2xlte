@@ -1,0 +1,41 @@
+# Fix org.cyanogenmod.platform.{sdk,internal} Jack builds on RR N.
+#
+# These CMSDK modules consume R.java/Manifest.java from
+# org.cyanogenmod.platform-res via LOCAL_INTERMEDIATE_SOURCES, but only the
+# non-Jack javac targets were given the R.stamp dependency. With Jack enabled
+# (the default), classes.jack could run before platform-res generated R.java:
+#
+#   Property 'jack.source' ... R.java does not exist
+#
+# LOCAL_ADDITIONAL_DEPENDENCIES is included in java.mk's jack_all_deps, so
+# using it makes every Jack target wait for the R.stamp.
+#
+# Upstream-style fix (same dependency mechanism used in package_internal.mk).
+#
+# Apply with:
+#   git -C vendor/cmsdk apply \
+#       device/samsung/j2xlte/patches/vendor_cmsdk/0001-cmsdk-jack-rstamp-dependency.patch
+#
+diff --git a/Android.mk b/Android.mk
+index dc2b714..196f22b 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -138,6 +138,7 @@ cm_framework_res_R_stamp := \
+     $(call intermediates-dir-for,APPS,org.cyanogenmod.platform-res,,COMMON)/src/R.stamp
+ $(full_classes_compiled_jar): $(cm_framework_res_R_stamp)
+ $(built_dex_intermediate): $(cm_framework_res_R_stamp)
++LOCAL_ADDITIONAL_DEPENDENCIES += $(cm_framework_res_R_stamp)
+ $(full_target): $(cm_framework_built) $(gen)
+ include $(BUILD_STATIC_JAVA_LIBRARY)
+ 
+@@ -196,6 +197,10 @@ LOCAL_INTERMEDIATE_SOURCES := \
+ LOCAL_JAVA_LIBRARIES := \
+     $(cmsdk_LOCAL_JAVA_LIBRARIES)
+ 
++# Make sure R.java and Manifest.java are generated before Jack consumes them.
++cm_framework_res_R_stamp := \
++    $(call intermediates-dir-for,APPS,org.cyanogenmod.platform-res,,COMMON)/src/R.stamp
++LOCAL_ADDITIONAL_DEPENDENCIES += $(cm_framework_res_R_stamp)
+ $(full_target): $(cm_framework_built) $(gen)
+ include $(BUILD_STATIC_JAVA_LIBRARY)
+ 
