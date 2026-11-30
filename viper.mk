@@ -16,7 +16,7 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit some common CM stuff.
-$(call inherit-product, vendor/cm/config/common_full_phone.mk)
+$(call inherit-product, vendor/viper/config/common_full_phone.mk)
 
 # Inherit device configuration
 $(call inherit-product, device/samsung/j2xlte/j2xlte.mk)
@@ -24,7 +24,7 @@ $(call inherit-product, device/samsung/j2xlte/j2xlte.mk)
 ## Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := j2xlte
 PRODUCT_RELEASE_NAME := j2xlte
-PRODUCT_NAME := lineage_j2xlte
+PRODUCT_NAME := viper_j2xlte
 PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-J210F
 PRODUCT_MANUFACTURER := samsung
