@@ -15,9 +15,6 @@
 # limitations under the License.
 #
 
-# inherit from samsung sharkls-common
--include device/samsung/sharkls-common/BoardConfigCommon.mk
-
 # Assert
 TARGET_OTA_ASSERT_DEVICE := j2xlte,j2xltedd,j2xltexx
 
@@ -30,3 +27,5 @@ TARGET_KERNEL_CONFIG := j2xlte_defconfig
 TARGET_INIT_VENDOR_LIB := libinit_j2xlte
 TARGET_RECOVERY_DEVICE_MODULES := libinit_j2xlte
 
+# inherit from samsung sharkls-common
+-include device/samsung/sharkls-common/BoardConfigCommon.mk
