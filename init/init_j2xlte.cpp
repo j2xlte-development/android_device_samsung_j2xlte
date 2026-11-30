@@ -85,28 +85,36 @@ void vendor_load_properties()
     }
 
     std::string bootloader = property_get("ro.bootloader");
-    if (strstr(bootloader.c_str(), "J320F") == NULL) {
-        if (strstr(bootloader.c_str(), "J320G")) {
-            /* SM-J320G */
-            property_override("ro.product.model", "SM-J320G");
-            property_override("ro.product.name", "j3xltedx");
-            property_override("ro.build.description", 
-                "j3xltedx-user 5.1.1 LMY47V J320GXXS0AQL1 release-keys");
-            property_override("ro.build.fingerprint", 
-                "samsung/j3xltedx/j3xlte:5.1.1/LMY47V/J320GXXS0AQL1:user/release-keys");
-            property_override("ro.bootimage.build.fingerprint", 
-                "samsung/j3xltedx/j3xlte:5.1.1/LMY47V/J320GXXS0AQL1:user/release-keys");
-        } else {
-            /* SM-J320M */
-            property_override("ro.product.model", "SM-J320M");
-            property_override("ro.product.name", "j3xlteub");
-            property_override("ro.build.description", 
-                "j3xlteub-user 5.1.1 LMY47V J320MVJU0ARH1 release-keys");
-            property_override("ro.build.fingerprint", 
-                "samsung/j3xlteub/j3xlte:5.1.1/LMY47V/J320MVJU0ARH1:user/release-keys");
-            property_override("ro.bootimage.build.fingerprint", 
-                "samsung/j3xlteub/j3xlte:5.1.1/LMY47V/J320MVJU0ARH1:user/release-keys");
-        }
+    if (bootloader.find("J210F") != std::string::npos) {
+        /* SM-J210F Dual SIM (DD/DS) */
+        property_override("ro.product.model", "SM-J210F");
+        property_override("ro.product.name", "j2xltedd");
+        property_override("ro.build.description",
+            "j2xltedd-user 6.0.1 MMB29Q J210FDDU0AQG1 release-keys");
+        property_override("ro.build.fingerprint",
+            "samsung/j2xltedd/j2xlte:6.0.1/MMB29Q/J210FDDU0AQG1:user/release-keys");
+        property_override("ro.bootimage.build.fingerprint",
+            "samsung/j2xltedd/j2xlte:6.0.1/MMB29Q/J210FDDU0AQG1:user/release-keys");
+    } else if (bootloader.find("J210G") != std::string::npos) {
+        /* SM-J210G */
+        property_override("ro.product.model", "SM-J210G");
+        property_override("ro.product.name", "j2xltedx");
+        property_override("ro.build.description",
+            "j2xltedx-user 6.0.1 MMB29Q J210GXXU0AQG1 release-keys");
+        property_override("ro.build.fingerprint",
+            "samsung/j2xltedx/j2xlte:6.0.1/MMB29Q/J210GXXU0AQG1:user/release-keys");
+        property_override("ro.bootimage.build.fingerprint",
+            "samsung/j2xltedx/j2xlte:6.0.1/MMB29Q/J210GXXU0AQG1:user/release-keys");
+    } else if (bootloader.find("J210M") != std::string::npos) {
+        /* SM-J210M */
+        property_override("ro.product.model", "SM-J210M");
+        property_override("ro.product.name", "j2xlteub");
+        property_override("ro.build.description",
+            "j2xlteub-user 6.0.1 MMB29Q J210MUBU0AQG1 release-keys");
+        property_override("ro.build.fingerprint",
+            "samsung/j2xlteub/j2xlte:6.0.1/MMB29Q/J210MUBU0AQG1:user/release-keys");
+        property_override("ro.bootimage.build.fingerprint",
+            "samsung/j2xlteub/j2xlte:6.0.1/MMB29Q/J210MUBU0AQG1:user/release-keys");
     }
 
     std::string device = property_get("ro.product.device");

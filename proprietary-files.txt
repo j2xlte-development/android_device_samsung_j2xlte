@@ -63,8 +63,6 @@ etc/firmware/sc2331_fw.bin
 
 # hw
 #lib/hw/camera.sc8830.so
-#lib/hw/nfc_nci.sc8830.so
-#lib/hw/power.sc8830.so
 lib/hw/sensors.sc8830.so
 #lib/hw/gps.default.so
 #lib/hw/gralloc.sc8830.so

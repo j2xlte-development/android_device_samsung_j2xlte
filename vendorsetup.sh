@@ -1,2 +1,2 @@
-add_lunch_combo lineage_j3xlte-userdebug
-add_lunch_combo lineage_j3xlte-eng
+add_lunch_combo lineage_j2xlte-userdebug
+add_lunch_combo lineage_j2xlte-eng

@@ -3,7 +3,7 @@
 set -e
 
 export VENDOR=samsung
-export DEVICE=j3xlte
+export DEVICE=j2xlte
 
 function extract() {
     for FILE in `egrep -v '(^#|^$)' $1`; do
