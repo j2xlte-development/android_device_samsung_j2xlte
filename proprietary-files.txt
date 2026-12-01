@@ -1,7 +1,6 @@
 # bin
 bin/at_distributor
 bin/mfgloader
-#bin/gpsd
 bin/sprdSleepLog
 #bin/modem_control
 bin/modemd
@@ -18,7 +17,6 @@ bin/ddexe
 bin/connfwexe
 bin/wlandutservice
 bin/scs
-#bin/gps.cer
 #bin/wcnd
 #bin/wcnd_cli
 #bin/refnotify
@@ -45,7 +43,6 @@ etc/connectivity_calibration.ini
 etc/connectivity_configure.ini
 etc/feature_default.xml
 etc/floating_feature.xml
-#etc/gps.xml
 etc/nwk_info.xml
 etc/purenandpackages_pref.txt
 etc/purenandpackages.txt
@@ -64,7 +61,6 @@ etc/firmware/sc2331_fw.bin
 # hw
 #lib/hw/camera.sc8830.so
 lib/hw/sensors.sc8830.so
-#lib/hw/gps.default.so
 #lib/hw/gralloc.sc8830.so
 #lib/hw/hwcomposer.sc8830.so
 #lib/hw/sprd_gsp.sc8830.so
@@ -87,6 +83,8 @@ lib/libomission_avoidance.so
 lib/libaudiosa.so
 lib/libmysound.so
 lib/libSamsungPreProcess.so
+lib/libSamsungPostProcessConvertor.so
+lib/libsecaudioinfo.so
 lib/lib_SA_GoogleFX_ver119k.so
 lib/lib_SamsungRec_V04013.so
 lib/lib_Samsung_AudioZoom_v102.so
@@ -95,14 +93,13 @@ lib/lib_DNSe_EP_ver216c.so
 lib/lib_SoundAlive_3DPosition_ver107.so
 lib/lib_SoundAlive_SRC192_ver205.so
 lib/lib_SoundAlive_play_plus_ver126a.so
-lib/lib_SoundAlive_ver118t.so
 lib/libSoundAlive_VSP_ver315b_arm.so
 lib/lib_soundaliveresampler.so
 lib/libsamsungRecord.so
 lib/libsamsungRecord_zoom.so
 lib/libsamsungeffect.so
 lib/libsamsungearcare.so
-lib/libSamsungMusic_v4.so
+lib/libSamsungMusic_v5.so
 lib/libsamsungpowersound.so
 lib/libsamsungSoundbooster.so
 #lib/libomx_avcdec_hw_sprd.so
@@ -169,7 +166,6 @@ lib/libshdace.so
 lib/libsimageis_jni.so
 
 #lib/libstagefrighthw_cm.so
-#lib/libwrappergps.so
 lib/libaccauthentication_jni.so
 #lib/libAF.so
 #lib/libaf_running.so
@@ -179,7 +175,7 @@ lib/libaccauthentication_jni.so
 lib/libboost.so
 
 #lib/libbt-codec_aptx.so
-#lib/libbt-aptx-4.0.3.so
+#lib/libbt-aptX-ARM-4.2.2.so
 #lib/libbt-codec_sshd.so
 #lib/libbt-iopdb.so
 #lib/libbt-iopdb_mod.so
@@ -189,7 +185,6 @@ lib/libboost.so
 #lib/libawb.so
 #lib/libbt-vendor.so
 #lib/libstagefrighthw.so
-lib/libvariablespeed.so
 #lib/libvbeffect.so
 #lib/libvbpga.so
 
@@ -234,4 +229,7 @@ lib/libengmode.so
 vendor/firmware/vbc_eq
 vendor/media/LMspeed_508.emd
 vendor/media/PFFprec_600.emd
+
+# GPS blobs (gpsd, gps.default.so, libwrappergps.so, gps.xml, gps.conf, gps.cer)
+# are provided by device/samsung/sharkls-common/gps/device-gps.mk
 
